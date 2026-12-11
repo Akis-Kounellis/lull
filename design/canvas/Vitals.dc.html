@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overnight vitals</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.amb{animation-iteration-count:infinite;animation-fill-mode:both}
+
+.still .a,.still .amb{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a,.amb{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.band{animation-name:band}
+@keyframes band{0%{transform:scaleX(0);opacity:0;animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{transform:scaleX(1);opacity:1}92%,100%{transform:scaleX(1);opacity:1}}
+.slide{animation-name:slide}
+@keyframes slide{0%{transform:translateX(var(--x));opacity:0;animation-timing-function:cubic-bezier(.2,.85,.25,1.15)}4%{opacity:1}16%,86%{transform:translateX(0);opacity:1}92%,100%{transform:translateX(0);opacity:1}}
+.drawline{animation-name:drawline}
+@keyframes drawline{0%{stroke-dashoffset:140;animation-timing-function:cubic-bezier(.3,.7,.2,1)}16%,86%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:1}}
+.pop{animation-name:pop}
+@keyframes pop{0%{opacity:0;transform:scale(.3);animation-timing-function:cubic-bezier(.2,.9,.3,1.4)}6%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:1;transform:scale(1)}}
+.halo{animation-name:halo;animation-duration:1.8s;animation-timing-function:ease-out;animation-delay:2.2s;animation-iteration-count:1}
+@keyframes halo{0%{transform:scale(1);opacity:0.9}100%{transform:scale(2.4);opacity:0}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; flex-shrink: 0">
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">7:12</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Vitals</h1>
+</div>
+<div class="scroll" style="margin-top: 8px; flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 24px">
+<a href="{{href.hr}}" aria-label="Heart rate, 54 beats per minute, typical. Show details" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 20px; box-sizing: border-box; min-height: 80px; border-radius: 22px; background: {{t.cell}}; color: inherit; text-decoration: none">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<p style="margin: 0; min-width: 0; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Heart Rate</p>
+<span class="a fade" style="flex-shrink: 0; animation-delay: 0.6s; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Typical</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">54 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">bpm</span></p>
+<div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
+<div style="position: relative; width: 104px; height: 10px; border-radius: 5px; background: {{t.track}}">
+<div class="a band" style="position: absolute; top: 0; left: 30%; width: 40%; height: 10px; border-radius: 5px; background: {{t.band}}; animation-delay: 0s"></div>
+<div class="a slide" style="position: absolute; top: -4px; left: 43px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.cell}}; background: {{t.mark}}; --x: -43px; animation-delay: 0.25s"></div>
+</div>
+</div>
+</div>
+</a>
+<a href="{{href.rr}}" aria-label="Respiratory rate, 14.2 breaths per minute, typical. Show details" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 20px; box-sizing: border-box; min-height: 80px; border-radius: 22px; background: {{t.cell}}; color: inherit; text-decoration: none">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<p style="margin: 0; min-width: 0; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Respiratory Rate</p>
+<span class="a fade" style="flex-shrink: 0; animation-delay: 0.72s; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Typical</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">14.2 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">br/min</span></p>
+<div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
+<div style="position: relative; width: 104px; height: 10px; border-radius: 5px; background: {{t.track}}">
+<div class="a band" style="position: absolute; top: 0; left: 30%; width: 40%; height: 10px; border-radius: 5px; background: {{t.band}}; animation-delay: 0.08s"></div>
+<div class="a slide" style="position: absolute; top: -4px; left: 37px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.cell}}; background: {{t.mark}}; --x: -37px; animation-delay: 0.37s"></div>
+</div>
+</div>
+</div>
+</a>
+<a href="{{href.ox}}" aria-label="Blood oxygen, 96 percent, typical. Show details" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 20px; box-sizing: border-box; min-height: 80px; border-radius: 22px; background: {{t.cell}}; color: inherit; text-decoration: none">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<p style="margin: 0; min-width: 0; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Blood Oxygen</p>
+<span class="a fade" style="flex-shrink: 0; animation-delay: 0.84s; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Typical</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">96 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">%</span></p>
+<div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
+<div style="position: relative; width: 104px; height: 10px; border-radius: 5px; background: {{t.track}}">
+<div class="a band" style="position: absolute; top: 0; left: 30%; width: 40%; height: 10px; border-radius: 5px; background: {{t.band}}; animation-delay: 0.16s"></div>
+<div class="a slide" style="position: absolute; top: -4px; left: 43px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.cell}}; background: {{t.mark}}; --x: -43px; animation-delay: 0.49s"></div>
+</div>
+</div>
+</div>
+</a>
+<a href="{{href.wt}}" aria-label="Wrist temperature, plus 0.3 degrees from your usual, typical. Show details" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 20px; box-sizing: border-box; min-height: 80px; border-radius: 22px; background: {{t.cell}}; color: inherit; text-decoration: none">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<p style="margin: 0; min-width: 0; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Wrist Temperature</p>
+<span class="a fade" style="flex-shrink: 0; animation-delay: 0.96s; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Typical</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">+0.3 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">°C</span></p>
+<div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
+<svg width="104" height="23" viewBox="0 0 128 28" aria-hidden="true">
+<rect x="0" y="4.4" width="128" height="19.2" rx="6" fill="{{t.track}}"></rect>
+<polyline class="a drawline" points="6,16.4 25.33,14 44.67,11.6 64,18.8 83.33,14 102.67,9.2 122,6.8" fill="none" stroke="{{t.fg2}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 140; animation-delay: 0.55s"></polyline>
+<circle class="a pop" cx="122" cy="6.8" r="5" fill="{{t.mark}}" stroke="{{t.bg}}" stroke-width="2" style="transform-box: fill-box; transform-origin: center; animation-delay: 1.5s"></circle>
+</svg>
+</div>
+</div>
+</a>
+<a href="{{href.hrv}}" aria-label="HRV, 58 milliseconds, high. Show details" style="display: flex; flex-direction: column; gap: 2px; padding: 10px 20px; box-sizing: border-box; min-height: 80px; border-radius: 22px; background: {{t.cell}}; color: inherit; text-decoration: none">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px">
+<p style="margin: 0; min-width: 0; font-size: 26px; line-height: 31px; color: {{t.fg2c}}">HRV</p>
+<span class="a fade" style="flex-shrink: 0; animation-delay: 1.08s; font-size: 26px; line-height: 31px; font-weight: 600; color: {{t.accHi}}">High</span>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">58 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">ms</span></p>
+<div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
+<div style="position: relative; width: 104px; height: 10px; border-radius: 5px; background: {{t.track}}">
+<div class="a band" style="position: absolute; top: 0; left: 30%; width: 40%; height: 10px; border-radius: 5px; background: {{t.band}}; animation-delay: 0.32s"></div>
+<div class="a slide" style="position: absolute; top: -4px; left: 72px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.cell}}; background: {{t.accent}}; --x: -72px; animation-delay: 0.73s">
+<span class="amb halo" aria-hidden="true" style="position: absolute; inset: -3px; border-radius: 50%; border: 2px solid {{t.accent}}; opacity: 0"></span>
+</div>
+</div>
+</div>
+</div>
+</a>
+</div>
+<nav aria-label="Pages" style="position: absolute; right: 0; top: 200px; display: flex; flex-direction: column">
+<a href="Main.dc.html" aria-label="Last night" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Stages.dc.html" aria-label="Sleep stages" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Vitals.dc.html" aria-label="Vitals" aria-current="page" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOn}}"></span></a>
+<a href="Bedtime.dc.html" aria-label="Bedtime" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Routine.dc.html" aria-label="Routine" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', cell: '#2C2C2E', fg2c: '#AEAEB2', track: '#48484A', band: '#636366', mark: '#FFFFFF', dotOn: '#FFFFFF', dotOff: '#48484A' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', track: 'rgba(0,0,0,0.08)', band: 'rgba(0,0,0,0.2)', mark: '#0B0B0F', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
+t.accent = dark ? acc : (ink[acc] || acc);
+t.accHi = ({'#6D7CFF':'#A7AAFF','#DB34F2':'#EA8DFF','#0091FF':'#5CB8FF','#00D2E0':'#3BDDEC'})[acc] || t.accent;
+t.fg2c = t.fg2c || t.fg2;
+t.dark = dark;
+return t;
+}
+renderVals() {
+const t = this.tok();
+const motion = this.props.motion ?? true;
+const s = '';
+const href = { hr: 'HeartRate' + s + '.dc.html', rr: 'RespRate' + s + '.dc.html', ox: 'BloodOxygen' + s + '.dc.html', wt: 'WristTemp' + s + '.dc.html', hrv: 'HRV' + s + '.dc.html' };
+return { t, href, motionClass: motion ? 'play' : 'still' };
+}
+}
+</script>
+</body>
+</html>

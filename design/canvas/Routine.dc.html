@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bedtime routine</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.still .a{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; flex-shrink: 0">
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">10:41</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Routine</h1>
+</div>
+<div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin: 8px -24px 0; padding: 0 24px 40px">
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 0">
+<a class="a fade" href="{{href.bed}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0s">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Bedtime</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">11:15 PM</span>
+</span>
+</a>
+<a class="a fade" href="{{href.wake}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0.1s">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Wake Up</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">6:45 AM</span>
+</span>
+</a>
+<a class="a fade" href="{{href.rem}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0.2s">
+<span style="display: flex; flex-direction: column">
+<span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Breathing Reminder</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">35 min before</span>
+</span>
+</a>
+</div>
+<div class="a fade" style="display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; animation-delay: 0.35s">
+<svg width="22" height="22" viewBox="0 0 26 26" fill="none" stroke="{{t.fg2}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M21 15.5A9 9 0 1 1 10.5 5a7 7 0 0 0 10.5 10.5z"></path></svg>
+<p style="margin: 0; font-size: 26px; line-height: 31px; color: {{t.fg2}}; text-wrap: pretty">Sleep Focus is set in Apple's Sleep app.</p>
+</div>
+</div>
+<nav aria-label="Pages" style="position: absolute; right: 0; top: 200px; display: flex; flex-direction: column">
+<a href="Main.dc.html" aria-label="Last night" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Stages.dc.html" aria-label="Sleep stages" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Vitals.dc.html" aria-label="Vitals" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Bedtime.dc.html" aria-label="Bedtime" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Routine.dc.html" aria-label="Routine" aria-current="page" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOn}}"></span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', cell: '#2C2C2E', fg2c: '#AEAEB2', cellBorder: 'transparent', glassBg: 'rgba(255,255,255,0.16)', glassBorder: 'rgba(255,255,255,0.28)', dotOn: '#FFFFFF', dotOff: '#48484A' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', cell: '#FFFFFF', fg2c: '#5C5C63', cellBorder: 'rgba(0,0,0,0.06)', glassBg: 'rgba(0,0,0,0.06)', glassBorder: 'rgba(0,0,0,0.12)', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
+t.accent = dark ? acc : (ink[acc] || acc);
+t.dark = dark;
+return t;
+}
+renderVals() {
+const t = this.tok();
+const motion = this.props.motion ?? true;
+const s = '';
+return { t, motionClass: motion ? 'play' : 'still', backHref: 'Bedtime' + s + '.dc.html', href: { bed: 'PickBedtime' + s + '.dc.html', wake: 'PickWake' + s + '.dc.html', rem: 'PickReminder' + s + '.dc.html' } };
+}
+}
+</script>
+</body>
+</html>

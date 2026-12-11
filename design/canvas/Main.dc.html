@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Last night score</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.amb{animation-iteration-count:infinite;animation-fill-mode:both}
+.still .a,.still .amb{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a,.amb{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.draw{animation-name:draw}
+@keyframes draw{0%{stroke-dashoffset:533;opacity:0;animation-timing-function:cubic-bezier(.3,.7,.2,1)}2%{opacity:1}22%,86%{stroke-dashoffset:0;opacity:1}92%,100%{stroke-dashoffset:0;opacity:1}}
+.pop{animation-name:pop}
+@keyframes pop{0%{opacity:0;transform:scale(.82);animation-timing-function:cubic-bezier(.2,.9,.3,1.25)}12%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:1;transform:scale(1)}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; flex-shrink: 0">
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">7:12</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Last Night</h1>
+</div>
+<div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin: 8px -24px 0; padding: 0 24px 40px">
+<div style="align-self: center; position: relative; width: 220px; height: 220px; flex-shrink: 0">
+<svg width="220" height="220" viewBox="0 0 220 220" style="position: absolute; inset: 0" aria-hidden="true">
+<circle cx="110" cy="110" r="101" fill="none" stroke="{{t.track}}" stroke-width="18"></circle>
+<circle class="a draw" cx="110" cy="110" r="101" fill="none" stroke="{{t.accent}}" stroke-width="18" stroke-linecap="round" stroke-dasharray="533 635" transform="rotate(-90 110 110)"></circle>
+</svg>
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<p class="a pop" style="margin: 0; font-family: 'SF Compact Rounded', ui-rounded, -apple-system, system-ui, Inter, sans-serif; font-size: 88px; line-height: 92px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; animation-delay: 0.15s">{{score}}</p>
+<p class="a fade" style="margin: 0; font-size: 30px; line-height: 35px; font-weight: 500; color: {{t.fg2}}; animation-delay: 1.3s">Restful</p>
+</div>
+</div>
+<div style="display: flex; gap: 16px; margin-top: 12px">
+<div class="a fade" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; animation-delay: 0.9s">
+<p style="margin: 0; font-size: 34px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums">7h 16m</p>
+<p style="margin: 0; font-size: 28px; line-height: 33px; color: {{t.fg2}}">Asleep</p>
+</div>
+<div class="a fade" style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; animation-delay: 1.02s">
+<p style="margin: 0; font-size: 34px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums">24 min</p>
+<p style="margin: 0; font-size: 28px; line-height: 33px; color: {{t.fg2}}">Awake</p>
+</div>
+</div>
+<p class="a fade" style="margin: 4px 0 0; text-align: center; font-size: 28px; line-height: 33px; color: {{t.fg2}}; animation-delay: 1.2s">14-night average: 78</p>
+</div>
+<nav aria-label="Pages" style="position: absolute; right: 0; top: 200px; display: flex; flex-direction: column">
+<a href="Main.dc.html" aria-label="Last night" aria-current="page" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOn}}"></span></a>
+<a href="Stages.dc.html" aria-label="Sleep stages" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Vitals.dc.html" aria-label="Vitals" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Bedtime.dc.html" aria-label="Bedtime" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Routine.dc.html" aria-label="Routine" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', track: '#3A3A3C', dotOn: '#FFFFFF', dotOff: '#48484A' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', track: 'rgba(0,0,0,0.08)', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
+t.accent = dark ? acc : (ink[acc] || acc);
+return t;
+}
+componentDidMount() {
+this.cycle = () => {
+const t0 = Date.now() + 200;
+const step = () => {
+const p = Math.min(1, Math.max(0, (Date.now() - t0) / 1400));
+const e = 1 - Math.pow(1 - p, 3);
+this.setState({ n: Math.round(84 * e) });
+if (p < 1) this.raf = requestAnimationFrame(step);
+};
+cancelAnimationFrame(this.raf);
+this.raf = requestAnimationFrame(step);
+};
+this.cycle();
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+cancelAnimationFrame(this.raf);
+}
+renderVals() {
+const motion = this.props.motion ?? true;
+const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const n = this.state && typeof this.state.n === 'number' ? this.state.n : 84;
+return { t: this.tok(), motionClass: motion ? 'play' : 'still', score: motion && !reduce ? n : 84 };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Build web-prototype/index.html from the design canvas screens in design/canvas/."""
+import json, pathlib
+here = pathlib.Path(__file__).resolve().parent
+canvas = here.parent / 'design' / 'canvas'
+board = json.loads((canvas / 'canvas.json').read_text())
+order = ['AppIcon.dc.html', 'Intro.dc.html'] + [n for n in board['order'] if n not in ('AppIcon.dc.html', 'Intro.dc.html')]
+screens = {n: (canvas / n).read_text() for n in order}
+titles = {n: board['boards'][n]['title'] for n in order}
+safe = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+html = (here / 'shell.html').read_text()
+html = html.replace('__SCREENS__', safe(screens)).replace('__TITLES__', safe(titles)).replace('__RUNTIME__', (here / 'runtime.js').read_text())
+(here / 'index.html').write_text(html)
+print('wrote', here / 'index.html', len(html), 'bytes,', len(order), 'screens')

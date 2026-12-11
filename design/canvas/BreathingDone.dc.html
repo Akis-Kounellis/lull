@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Breathing complete</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.still .a{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.pop{animation-name:pop}
+@keyframes pop{0%{opacity:0;transform:scale(.6);animation-timing-function:cubic-bezier(.2,.9,.3,1.3)}12%,86%{opacity:1;transform:scale(1)}92%,100%{opacity:1;transform:scale(1)}}
+.ripple{animation-name:ripple}
+@keyframes ripple{0%,6%{transform:scale(1);opacity:0}9%{transform:scale(1);opacity:.6;animation-timing-function:cubic-bezier(.2,.7,.3,1)}30%,100%{transform:scale(1.55);opacity:0}}
+.tick{animation-name:tick}
+@keyframes tick{0%{stroke-dashoffset:60;animation-timing-function:cubic-bezier(.3,.7,.2,1)}12%,100%{stroke-dashoffset:0}}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 24px; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; align-items: flex-start; justify-content: flex-end; height: 100px; flex-shrink: 0">
+<div style="display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; margin-top: 22px">
+<span aria-hidden="true" style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">10:43</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Breathing</h1>
+</div>
+</div>
+<div style="position: relative; width: 200px; height: 180px; margin-top: 0; flex-shrink: 0">
+<div class="a ripple" aria-hidden="true" style="position: absolute; left: 30px; top: 20px; width: 140px; height: 140px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.accent}}; opacity: 0; animation-delay: 0.35s"></div>
+<div class="a pop" style="position: absolute; left: 30px; top: 20px; width: 140px; height: 140px; border-radius: 50%; background: {{t.accent}}; box-shadow: 0 0 48px 6px {{t.glow}}; display: flex; align-items: center; justify-content: center">
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="{{t.onAccent}}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Completed"><path class="a tick" d="M16 33l11 11 22-24" style="stroke-dasharray: 60; animation-delay: 0.45s"></path></svg>
+</div>
+</div>
+<p class="a fade" style="margin: 8px 0 0; font-size: 34px; line-height: 40px; font-weight: 600; animation-delay: 0.6s">1 minute done</p>
+<p class="a fade" style="margin: 4px 0 0; font-size: 26px; line-height: 31px; color: {{t.fg2}}; animation-delay: 0.75s">Bedtime at 11:15 PM</p>
+<a class="a fade" href="{{backHref}}" style="align-self: stretch; margin-top: auto; height: 84px; border-radius: 999px; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 600; text-decoration: none; animation-delay: 0.9s">Done</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', onAccent: '#000000' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', onAccent: '#000000' };
+t.accent = dark ? acc : (ink[acc] || acc);
+t.dark = dark;
+const h = t.accent.replace('#', '');
+const n = parseInt(h.length === 3 ? h.split('').map((c) => c + c).join('') : h, 16);
+t.glow = isNaN(n) ? 'transparent' : 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + (dark ? 0.45 : 0.3) + ')';
+return t;
+}
+renderVals() {
+const t = this.tok();
+const motion = this.props.motion ?? true;
+return { t, motionClass: motion ? 'play' : 'still', backHref: 'Bedtime.dc.html' };
+}
+}
+</script>
+</body>
+</html>

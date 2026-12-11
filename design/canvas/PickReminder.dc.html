@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set breathing reminder</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+</style>
+</helmet>
+<div onWheel="{{onWheel}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 24px; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; height: 76px; flex-shrink: 0">
+<a href="{{backHref}}" aria-label="Cancel" style="width: 68px; height: 68px; flex-shrink: 0; margin: 8px 0 0 4px; box-sizing: border-box; border-radius: 50%; background: {{t.glassBg}}; border: 1px solid {{t.glassBorder}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; color: inherit; text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="{{t.fg}}" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg>
+</a>
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">10:41</span>
+<a href="{{backHref}}" aria-label="Set" style="width: 68px; height: 68px; flex-shrink: 0; margin: 8px 4px 0 0; box-sizing: border-box; border-radius: 50%; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; text-decoration: none">
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="{{t.onAccent}}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5l6 6L24 9"></path></svg>
+</a>
+</div>
+<h1 style="margin: 4px 0 0; text-align: center; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">{{title}}</h1>
+<div style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 200px; margin-top: 14px">
+<sc-for list="{{cols}}" as="col" hint-placeholder-count="1">
+<sc-if value="{{col.sep}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="width: 20px; text-align: center; font-size: 52px; line-height: 60px; font-weight: 600">:</span>
+</sc-if>
+<sc-if value="{{col.notSep}}" hint-placeholder-val="{{ true }}">
+<div style="width: {{col.w}}; height: 200px; box-sizing: border-box; border-radius: 22px; border: 3px solid {{col.ring}}; background: {{t.colBg}}; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<button type="button" aria-label="Previous value" onClick="{{col.onPrev}}" style="width: 100%; height: 56px; padding: 0; border: none; background: none; font-family: inherit; font-size: 30px; line-height: 56px; color: {{t.fg3}}; font-variant-numeric: tabular-nums">{{col.prev}}</button>
+<button type="button" aria-label="{{col.label}}" onClick="{{col.onFocus}}" style="width: 100%; height: 76px; padding: 0; border: none; background: none; font-family: inherit; font-size: 56px; line-height: 76px; font-weight: 600; color: {{t.fg}}; font-variant-numeric: tabular-nums">{{col.cur}}</button>
+<button type="button" aria-label="Next value" onClick="{{col.onNext}}" style="width: 100%; height: 56px; padding: 0; border: none; background: none; font-family: inherit; font-size: 30px; line-height: 56px; color: {{t.fg3}}; font-variant-numeric: tabular-nums">{{col.next}}</button>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; text-align: center; font-size: 26px; line-height: 31px; color: {{t.fg2}}">{{hint}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"field":{"editor":"enum","options":["Bedtime","Wake up","Reminder"],"default":"Reminder"},"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', fg3: '#8E8E93', colBg: '#1C1C1E', ring: '#30D158', glassBg: 'rgba(255,255,255,0.16)', glassBorder: 'rgba(255,255,255,0.28)', onAccent: '#000000' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', fg3: 'rgba(0,0,0,0.45)', colBg: '#FFFFFF', ring: '#248A3D', glassBg: 'rgba(0,0,0,0.06)', glassBorder: 'rgba(0,0,0,0.12)', onAccent: '#000000' };
+t.accent = dark ? acc : (ink[acc] || acc);
+t.dark = dark;
+return t;
+}
+cfg(field) {
+const hours = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+const mins = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55'];
+if (field === 'Reminder') {
+return { title: 'Breathing Reminder', hint: 'Minutes before bedtime', cols: [{ opts: ['10 min', '15 min', '20 min', '25 min', '30 min', '35 min', '40 min', '45 min', '60 min'], def: 5, w: 240, label: 'Minutes before bedtime' }] };
+}
+if (field === 'Wake up') {
+return { title: 'Wake Up', hint: 'Turn the Digital Crown', cols: [{ opts: hours, def: 5, w: 104, label: 'Hour' }, { sep: true }, { opts: mins, def: 9, w: 104, label: 'Minutes' }, { opts: ['AM', 'PM'], def: 0, w: 96, label: 'AM or PM' }] };
+}
+return { title: 'Bedtime', hint: 'Turn the Digital Crown', cols: [{ opts: hours, def: 10, w: 104, label: 'Hour' }, { sep: true }, { opts: mins, def: 3, w: 104, label: 'Minutes' }, { opts: ['AM', 'PM'], def: 1, w: 96, label: 'AM or PM' }] };
+}
+renderVals() {
+const t = this.tok();
+const field = this.props.field ?? 'Reminder';
+const c = this.cfg(field);
+const st = this.state || {};
+const same = st.key === field;
+const vals = same && st.vals ? st.vals : c.cols.map((col) => (col.sep ? null : col.def));
+const focus = same && typeof st.focus === 'number' ? st.focus : 0;
+const set = (v, f) => this.setState({ key: field, vals: v, focus: f });
+const step = (ci, d) => {
+const col = c.cols[ci];
+if (!col || col.sep) return;
+const n = col.opts.length;
+const v = vals.slice();
+v[ci] = n >= 12 ? (v[ci] + d + n) % n : Math.min(n - 1, Math.max(0, v[ci] + d));
+set(v, ci);
+};
+const cols = c.cols.map((col, i) => {
+if (col.sep) return { sep: true, notSep: false };
+const n = col.opts.length;
+const v = vals[i];
+return {
+sep: false, notSep: true, w: col.w + 'px', label: col.label + ', ' + col.opts[v],
+prev: n >= 12 ? col.opts[(v - 1 + n) % n] : (col.opts[v - 1] || ''), cur: col.opts[v], next: n >= 12 ? col.opts[(v + 1) % n] : (col.opts[v + 1] || ''),
+ring: focus === i ? t.ring : 'transparent',
+onFocus: () => set(vals, i), onPrev: () => step(i, -1), onNext: () => step(i, 1)
+};
+});
+const onWheel = (e) => {
+this.acc = (this.acc || 0) + e.deltaY;
+if (Math.abs(this.acc) >= 40) {
+const d = this.acc > 0 ? 1 : -1;
+this.acc = 0;
+step(focus, d);
+}
+};
+return { t, title: c.title, hint: c.hint, cols, onWheel, backHref: 'Routine.dc.html' };
+}
+}
+</script>
+</body>
+</html>

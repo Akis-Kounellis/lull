@@ -1,0 +1,41 @@
+# XcodeGen spec for the Lull watch app.
+# Generate the Xcode project with:  brew install xcodegen && xcodegen generate
+name: Lull
+options:
+  bundleIdPrefix: com.akiskounellis
+  deploymentTarget:
+    watchOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""          # set your Apple Developer team ID
+targets:
+  Lull:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Lull
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.akiskounellis.lull.watchkitapp
+        INFOPLIST_KEY_CFBundleDisplayName: Lull
+        INFOPLIST_KEY_WKApplication: YES
+        INFOPLIST_KEY_WKWatchOnly: YES
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "Lull reads your sleep stages and overnight vitals to show how you slept. It never sends them anywhere."
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        CODE_SIGN_ENTITLEMENTS: Lull/Resources/Lull.entitlements
+        GENERATE_INFOPLIST_FILE: YES
+    info:
+      path: Lull/Resources/Info.plist
+      properties:
+        WKBackgroundModes:
+          - mindfulness
+    entitlements:
+      path: Lull/Resources/Lull.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []

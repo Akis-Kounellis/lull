@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bedtime</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.amb{animation-iteration-count:infinite;animation-fill-mode:both}
+.still .a,.still .amb{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a,.amb{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.breathe{animation-name:breathe;animation-duration:5s;animation-timing-function:ease-in-out;animation-iteration-count:1}
+@keyframes breathe{0%{transform:scale(1);opacity:.5}55%,100%{transform:scale(1.05,1.3);opacity:0}}
+.rock{animation-name:rock;animation-duration:5s;animation-timing-function:ease-in-out;transform-origin:50% 50%;animation-iteration-count:1}
+@keyframes rock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; flex-shrink: 0">
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">10:41</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Bedtime</h1>
+</div>
+<div class="scroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; margin: 8px -24px 0; padding: 0 24px 40px">
+<div style="display: flex; flex-direction: column; margin-top: 0">
+<p class="a fade" style="margin: 0; font-family: 'SF Compact Rounded', ui-rounded, -apple-system, system-ui, Inter, sans-serif; font-size: 64px; line-height: 66px; font-weight: 700; font-variant-numeric: tabular-nums; animation-delay: 0s">11:15 <span style="font-size: 34px; font-weight: 600">PM</span></p>
+<div class="a fade" style="display: flex; flex-direction: column; margin-top: 4px; animation-delay: 0.15s">
+<span style="display: flex; align-items: center; gap: 8px">
+<sc-if value="{{focusOn}}" hint-placeholder-val="{{ false }}">
+<svg class="amb rock" width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="{{t.accent}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15.5A9 9 0 1 1 10.5 5a7 7 0 0 0 10.5 10.5z"></path></svg>
+</sc-if>
+<sc-if value="{{reminderOn}}" hint-placeholder-val="{{ true }}">
+<svg width="24" height="24" viewBox="0 0 26 26" fill="none" stroke="{{t.accent}}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18.5h14l-1.6-2.6V11.5a5.4 5.4 0 0 0-10.8 0v4.4z"></path><path d="M11 21.5a2 2 0 0 0 4 0"></path></svg>
+</sc-if>
+<span style="font-size: 28px; line-height: 33px; white-space: nowrap">{{statusTitle}}</span>
+</span>
+<span style="font-size: 26px; line-height: 31px; color: {{t.fg2}}">{{statusSub}}</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; margin-top: 16px">
+<div class="a fade" style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid {{t.line}}; animation-delay: 0.3s">
+<span style="font-size: 30px; line-height: 35px; color: {{t.fg2}}">Wake Up</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 32px; line-height: 37px; font-weight: 600; font-variant-numeric: tabular-nums">6:45 AM</span></span>
+</div>
+<div class="a fade" style="min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; animation-delay: 0.42s">
+<span style="font-size: 30px; line-height: 35px; color: {{t.fg2}}">Time in Bed</span>
+<span style="display: flex; align-items: center; gap: 10px"><span style="font-size: 32px; line-height: 37px; font-weight: 600; font-variant-numeric: tabular-nums">7h 30m</span></span>
+</div>
+</div>
+<div class="a fade" style="position: relative; margin-top: 12px; height: 96px; flex-shrink: 0; animation-delay: 0.55s">
+<div class="amb breathe" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 999px; background: {{t.accent}}; opacity: 0"></div>
+<a href="{{breatheHref}}" style="position: relative; height: 96px; width: 100%; box-sizing: border-box; border-radius: 999px; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); color: {{t.onAccent}}; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<span style="font-size: 34px; line-height: 39px; font-weight: 600">Guided Breathing</span>
+<span style="font-size: 26px; line-height: 31px; font-weight: 600">1 min · before bed</span>
+</a>
+</div>
+</div>
+<nav aria-label="Pages" style="position: absolute; right: 0; top: 200px; display: flex; flex-direction: column">
+<a href="Main.dc.html" aria-label="Last night" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Stages.dc.html" aria-label="Sleep stages" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Vitals.dc.html" aria-label="Vitals" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Bedtime.dc.html" aria-label="Bedtime" aria-current="page" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOn}}"></span></a>
+<a href="Routine.dc.html" aria-label="Routine" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"focusOn":{"editor":"boolean","default":false},"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', line: '#3A3A3C', onAccent: '#000000', glassBg: 'rgba(255,255,255,0.16)', glassBorder: 'rgba(255,255,255,0.28)', glassFill: '#292929', dotOn: '#FFFFFF', dotOff: '#48484A' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', line: 'rgba(0,0,0,0.12)', onAccent: '#000000', glassBg: 'rgba(0,0,0,0.06)', glassBorder: 'rgba(0,0,0,0.12)', glassFill: '#E5E5E7', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
+t.accent = dark ? acc : (ink[acc] || acc);
+t.dark = dark;
+return t;
+}
+renderVals() {
+const t = this.tok();
+const motion = this.props.motion ?? true;
+const focusOn = this.props.focusOn ?? false;
+const s = '';
+return {
+t,
+motionClass: motion ? 'play' : 'still',
+focusOn,
+reminderOn: !focusOn,
+statusTitle: focusOn ? 'Sleep Focus is on' : 'Reminder at 10:40 PM',
+statusSub: focusOn ? 'Distractions are limited' : '35 min before bedtime',
+breatheHref: 'Breathing' + s + '.dc.html',
+routineHref: 'Routine' + s + '.dc.html'
+};
+}
+}
+</script>
+</body>
+</html>
