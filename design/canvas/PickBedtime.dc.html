@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 <svg width="24" height="24" viewBox="0 0 20 20" fill="none" stroke="{{t.fg}}" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"></path></svg>
 </a>
 <span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">10:41</span>
-<a href="{{backHref}}" aria-label="Set" style="width: 68px; height: 68px; flex-shrink: 0; margin: 8px 4px 0 0; box-sizing: border-box; border-radius: 50%; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; text-decoration: none">
+<a href="{{backHref}}" aria-label="Set" onClick="{{onSet}}" style="width: 68px; height: 68px; flex-shrink: 0; margin: 8px 4px 0 0; box-sizing: border-box; border-radius: 50%; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; text-decoration: none">
 <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="{{t.onAccent}}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15.5l6 6L24 9"></path></svg>
 </a>
 </div>
@@ -66,13 +66,26 @@ return { title: 'Wake Up', hint: 'Turn the Digital Crown', cols: [{ opts: hours,
 }
 return { title: 'Bedtime', hint: 'Turn the Digital Crown', cols: [{ opts: hours, def: 10, w: 104, label: 'Hour' }, { sep: true }, { opts: mins, def: 3, w: 104, label: 'Minutes' }, { opts: ['AM', 'PM'], def: 1, w: 96, label: 'AM or PM' }] };
 }
+routine() {
+// Routine times shared by every screen. The prototype keeps them in globalThis.__lullRoutine
+// so a time set in a picker shows on Routine, Bedtime and Breathing. Defaults: 11:15 PM, 6:45 AM, 35 min.
+const r = Object.assign({ bed: 1395, wake: 405, lead: 35 }, globalThis.__lullRoutine || {});
+const parts = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return { hm: (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0'), ap: h < 12 ? 'AM' : 'PM' }; };
+const full = (m) => { const p = parts(m); return p.hm + ' ' + p.ap; };
+const inBed = (r.wake - r.bed + 1440) % 1440;
+return { raw: r, bed: full(r.bed), bedHM: parts(r.bed).hm, bedAP: parts(r.bed).ap, wake: full(r.wake), lead: r.lead + ' min', reminder: full(r.bed - r.lead), inBed: Math.floor(inBed / 60) + 'h ' + (inBed % 60) + 'm' };
+}
 renderVals() {
 const t = this.tok();
 const field = this.props.field ?? 'Bedtime';
 const c = this.cfg(field);
 const st = this.state || {};
 const same = st.key === field;
-const vals = same && st.vals ? st.vals : c.cols.map((col) => (col.sep ? null : col.def));
+// Start from the saved routine time, not the design default.
+const r = this.routine().raw;
+const timeIdx = (m) => { const h = Math.floor(m / 60); return [(h % 12 || 12) - 1, null, Math.round((m % 60) / 5) % 12, h < 12 ? 0 : 1]; };
+const init = field === 'Reminder' ? [Math.max(0, c.cols[0].opts.indexOf(r.lead + ' min'))] : timeIdx(field === 'Wake up' ? r.wake : r.bed);
+const vals = same && st.vals ? st.vals : init;
 const focus = same && typeof st.focus === 'number' ? st.focus : 0;
 const set = (v, f) => this.setState({ key: field, vals: v, focus: f });
 const step = (ci, d) => {
@@ -102,7 +115,16 @@ this.acc = 0;
 step(focus, d);
 }
 };
-return { t, title: c.title, hint: c.hint, cols, onWheel, backHref: 'Routine.dc.html' };
+const onSet = () => {
+const next = Object.assign({}, r);
+if (field === 'Reminder') next.lead = parseInt(c.cols[0].opts[vals[0]], 10);
+else {
+const m = ((vals[0] + 1) % 12 + (vals[3] === 1 ? 12 : 0)) * 60 + vals[2] * 5;
+if (field === 'Wake up') next.wake = m; else next.bed = m;
+}
+globalThis.__lullRoutine = next;
+};
+return { t, title: c.title, hint: c.hint, cols, onWheel, onSet, backHref: 'Routine.dc.html' };
 }
 }
 </script>

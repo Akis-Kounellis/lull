@@ -30,19 +30,19 @@ a{color:inherit;text-decoration:none}
 <a class="a fade" href="{{href.bed}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0s">
 <span style="display: flex; flex-direction: column">
 <span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Bedtime</span>
-<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">11:15 PM</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">{{rt.bed}}</span>
 </span>
 </a>
 <a class="a fade" href="{{href.wake}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0.1s">
 <span style="display: flex; flex-direction: column">
 <span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Wake Up</span>
-<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">6:45 AM</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">{{rt.wake}}</span>
 </span>
 </a>
 <a class="a fade" href="{{href.rem}}" style="min-height: 80px; width: 100%; box-sizing: border-box; border-radius: 22px; background: {{t.cell}}; color: {{t.fg}}; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; animation-delay: 0.2s">
 <span style="display: flex; flex-direction: column">
 <span style="font-size: 26px; line-height: 31px; color: {{t.fg2c}}">Breathing Reminder</span>
-<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">35 min before</span>
+<span style="font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">{{rt.lead}} before</span>
 </span>
 </a>
 </div>
@@ -73,11 +73,20 @@ t.accent = dark ? acc : (ink[acc] || acc);
 t.dark = dark;
 return t;
 }
+routine() {
+// Routine times shared by every screen. The prototype keeps them in globalThis.__lullRoutine
+// so a time set in a picker shows on Routine, Bedtime and Breathing. Defaults: 11:15 PM, 6:45 AM, 35 min.
+const r = Object.assign({ bed: 1395, wake: 405, lead: 35 }, globalThis.__lullRoutine || {});
+const parts = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return { hm: (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0'), ap: h < 12 ? 'AM' : 'PM' }; };
+const full = (m) => { const p = parts(m); return p.hm + ' ' + p.ap; };
+const inBed = (r.wake - r.bed + 1440) % 1440;
+return { raw: r, bed: full(r.bed), bedHM: parts(r.bed).hm, bedAP: parts(r.bed).ap, wake: full(r.wake), lead: r.lead + ' min', reminder: full(r.bed - r.lead), inBed: Math.floor(inBed / 60) + 'h ' + (inBed % 60) + 'm' };
+}
 renderVals() {
 const t = this.tok();
 const motion = this.props.motion ?? true;
 const s = '';
-return { t, motionClass: motion ? 'play' : 'still', backHref: 'Bedtime' + s + '.dc.html', href: { bed: 'PickBedtime' + s + '.dc.html', wake: 'PickWake' + s + '.dc.html', rem: 'PickReminder' + s + '.dc.html' } };
+return { t, rt: this.routine(), motionClass: motion ? 'play' : 'still', backHref: 'Bedtime' + s + '.dc.html', href: { bed: 'PickBedtime' + s + '.dc.html', wake: 'PickWake' + s + '.dc.html', rem: 'PickReminder' + s + '.dc.html' } };
 }
 }
 </script>

@@ -84,7 +84,8 @@
     li.appendChild(b); list.appendChild(li);
   }
   document.getElementById('restart').addEventListener('click', () => {
-    // Back to first launch with every screen rebuilt from scratch.
+    // Back to first launch with every screen rebuilt from scratch and the routine times back to their defaults.
+    delete globalThis.__lullRoutine;
     go('Intro.dc.html');
     live.textContent = 'Prototype reset';
     document.querySelector('aside').scrollTop = 0;

@@ -64,7 +64,7 @@ a{color:inherit;text-decoration:none}
 </div>
 </div>
 <p aria-live="polite" class="a fade" style="margin: 8px 0 0; font-size: 34px; line-height: 40px; font-weight: 600; animation-delay: 0.6s">1 minute done</p>
-<p class="a fade" style="margin: 4px 0 0; font-size: 26px; line-height: 31px; color: {{t.fg2}}; animation-delay: 0.75s">Bedtime at 11:15 PM</p>
+<p class="a fade" style="margin: 4px 0 0; font-size: 26px; line-height: 31px; color: {{t.fg2}}; animation-delay: 0.75s">Bedtime at {{rt.bed}}</p>
 <a class="a fade" href="{{backHref}}" style="align-self: stretch; margin-top: auto; height: 84px; border-radius: 999px; background: {{t.accent}}; box-shadow: inset 0 2px 1px -1px rgba(255,255,255,0.55); color: {{t.onAccent}}; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 600; text-decoration: none; animation-delay: 0.9s">Done</a>
 </sc-if>
 </div>
@@ -96,6 +96,15 @@ if (e >= 60) clearInterval(this.timer);
 componentWillUnmount() {
 clearInterval(this.timer);
 }
+routine() {
+// Routine times shared by every screen. The prototype keeps them in globalThis.__lullRoutine
+// so a time set in a picker shows on Routine, Bedtime and Breathing. Defaults: 11:15 PM, 6:45 AM, 35 min.
+const r = Object.assign({ bed: 1395, wake: 405, lead: 35 }, globalThis.__lullRoutine || {});
+const parts = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60); return { hm: (h % 12 || 12) + ':' + String(m % 60).padStart(2, '0'), ap: h < 12 ? 'AM' : 'PM' }; };
+const full = (m) => { const p = parts(m); return p.hm + ' ' + p.ap; };
+const inBed = (r.wake - r.bed + 1440) % 1440;
+return { raw: r, bed: full(r.bed), bedHM: parts(r.bed).hm, bedAP: parts(r.bed).ap, wake: full(r.wake), lead: r.lead + ' min', reminder: full(r.bed - r.lead), inBed: Math.floor(inBed / 60) + 'h ' + (inBed % 60) + 'm' };
+}
 renderVals() {
 const t = this.tok();
 const motion = this.props.motion ?? true;
@@ -105,6 +114,7 @@ const inhale = (e % 10) < 4;
 const left = Math.max(0, 60 - Math.floor(e));
 const remaining = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
 return {
+rt: this.routine(),
 t,
 motionClass: motion ? 'play' : 'still',
 running: !done,
