@@ -19,11 +19,6 @@ struct VitalsView: View {
             }
         }
         .navigationTitle("Vitals")
-        .navigationDestination(for: VitalKind.self) { kind in
-            if let reading = health.vitals[kind] {
-                VitalDetailView(reading: reading)
-            }
-        }
     }
 }
 
@@ -35,8 +30,9 @@ private struct VitalRow: View {
         let status = Text(reading.status.rawValue)
             .font(.footnote.weight(reading.status == .typical ? .regular : .semibold))
             .foregroundStyle(reading.status.color)
-        let value = (Text(reading.formatted).font(.headline).monospacedDigit()
-            + Text(" \(reading.kind.unit)").font(.footnote).foregroundStyle(.secondary))
+        let number = Text(reading.formatted).font(.headline).monospacedDigit()
+        let unit = Text(reading.kind.unit).font(.footnote).foregroundStyle(.secondary)
+        let value = Text("\(number) \(unit)")
         VStack(alignment: .leading, spacing: 2) {
             if typeSize.isAccessibilitySize {
                 Text(reading.kind.title).font(.footnote).foregroundStyle(.secondary)

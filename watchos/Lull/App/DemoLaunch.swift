@@ -10,6 +10,8 @@ enum DemoLaunch {
     static var isDemo: Bool { arguments.contains("-demo") }
     static var showBreathing: Bool { arguments.contains("-breathing") }
     static var page: Int { Int(value(for: "-page") ?? "") ?? 0 }
+    /// `-edit Bedtime` or `-edit "Wake Up"` opens that time picker on the Routine page.
+    static var editField: String? { value(for: "-edit") }
     static var vital: VitalKind? { value(for: "-vital").flatMap(VitalKind.init(rawValue:)) }
 
     private static func value(for key: String) -> String? {

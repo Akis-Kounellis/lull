@@ -15,9 +15,7 @@ struct VitalDetailView: View {
                     .foregroundStyle(.tint)
                     .accessibilityAddTraits(.isHeader)
 
-                (Text(reading.formatted)
-                    .font(.system(.title, design: .rounded).weight(.bold))
-                    + Text(" \(reading.kind.unit)").font(.headline))
+                Text("\(Text(reading.formatted).font(.system(.title, design: .rounded).weight(.bold))) \(Text(reading.kind.unit).font(.headline))")
                     .monospacedDigit()
                     .accessibilityLabel("\(reading.formatted) \(reading.kind.spokenUnit)")
 
@@ -36,12 +34,9 @@ struct VitalDetailView: View {
                     .padding(.top, 4)
 
                 if let absolute = reading.absolute {
-                    Text("\(absolute.formatted(.number.precision(.fractionLength(1)))) °C")
-                        .font(.headline)
-                        + Text(" at the wrist").foregroundStyle(.secondary)
+                    Text("\(Text("\(absolute.formatted(.number.precision(.fractionLength(1)))) °C").font(.headline)) \(Text("at the wrist").foregroundStyle(.secondary))")
                 } else if let usual = reading.usual {
-                    Text("Usual ").foregroundStyle(.secondary)
-                        + Text("\(format(usual.lowerBound))–\(format(usual.upperBound)) \(reading.kind.unit)").font(.headline)
+                    Text("\(Text("Usual").foregroundStyle(.secondary)) \(Text("\(format(usual.lowerBound))–\(format(usual.upperBound)) \(reading.kind.unit)").font(.headline))")
                 }
                 Text(reading.kind.note)
                     .font(.footnote)

@@ -24,6 +24,11 @@ struct RootView: View {
                         RoutineView().tag(4)
                     }
                     .tabViewStyle(.verticalPage)
+                    .navigationDestination(for: VitalKind.self) { kind in
+                        if let reading = health.vitals[kind] {
+                            VitalDetailView(reading: reading)
+                        }
+                    }
                 }
                 .task { await health.refresh() }
             } else {

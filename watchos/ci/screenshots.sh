@@ -25,3 +25,4 @@ shot 03d-wrist-temperature -demo -page 2 -vital wristTemperature
 shot 04-bedtime -demo -page 3
 shot 04a-breathing -demo -page 3 -breathing
 shot 05-routine -demo -page 4
+shot 05a-set-bedtime -demo -page 4 -edit Bedtime
