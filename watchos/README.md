@@ -11,6 +11,12 @@ A watch-only SwiftUI app for watchOS 26 and later, designed for Apple Watch Seri
 
 This code was written outside Xcode and hasn't been compiled yet. Expect a short round of build fixes on the first open.
 
+## Build without a Mac
+
+Every push that changes `watchos/` runs `.github/workflows/watchos.yml` on a GitHub-hosted Mac. It generates the project, builds the app, runs it in the Apple Watch Simulator and saves a screenshot of each screen. The build log and screenshots go to the `ci-results` branch. You can also start it by hand from the Actions tab (Run workflow).
+
+The simulator screenshots use the app's demo launch options (`App/DemoLaunch.swift`), so each screen opens directly with the sample night.
+
 ## What it does
 
 | Page | Source | Notes |

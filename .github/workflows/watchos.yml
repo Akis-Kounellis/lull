@@ -1,0 +1,76 @@
+name: watchOS build
+
+# Builds the watch app on a GitHub-hosted Mac, runs it in the Apple Watch
+# Simulator, takes screenshots and pushes the log and screenshots to the
+# `ci-results` branch.
+on:
+  push:
+    branches: [main, initial-app]
+    paths: ["watchos/**", ".github/workflows/watchos.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watchos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          mkdir -p ci-output
+          xcodebuild -version | tee ci-output/xcode-version.txt
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: watchos
+        run: xcodegen generate
+
+      - name: Pick an Apple Watch simulator
+        id: sim
+        run: |
+          UDID=$(python3 watchos/ci/pick_simulator.py 2> >(tee ci-output/simulator.txt >&2))
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        id: build
+        run: |
+          set -o pipefail
+          cd watchos
+          xcodebuild -project Lull.xcodeproj -scheme Lull \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 | tee ../ci-output/build.log
+
+      - name: Collect errors
+        if: always()
+        run: |
+          grep -E "(error|warning): " ci-output/build.log | grep -v "^ld: warning" | sort -u > ci-output/errors.txt || true
+          grep -E ": error: " ci-output/build.log | sort -u | head -50 | while IFS= read -r line; do
+            echo "::error::${line#$GITHUB_WORKSPACE/}"
+          done
+          echo "${{ steps.build.outcome }}" > ci-output/build-outcome.txt
+
+      - name: Run in the simulator and take screenshots
+        if: steps.build.outcome == 'success'
+        run: watchos/ci/screenshots.sh "${{ steps.sim.outputs.udid }}" ci-output/screenshots
+
+      - name: Publish results to the ci-results branch
+        if: always()
+        run: |
+          cd ci-output
+          tail -n 300 build.log > build-tail.log || true
+          rm -f build.log
+          echo "${{ github.sha }}" > commit.txt
+          git init -q -b ci-results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "watchOS build results for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-results
