@@ -84,8 +84,8 @@
     li.appendChild(b); list.appendChild(li);
   }
   document.getElementById('restart').addEventListener('click', () => {
-    // Back to the watch Home Screen with every screen rebuilt from scratch.
-    go('AppIcon.dc.html');
+    // Back to first launch with every screen rebuilt from scratch.
+    go('Intro.dc.html');
     live.textContent = 'Prototype reset';
     document.querySelector('aside').scrollTop = 0;
   });
@@ -106,8 +106,8 @@
   }
   window.addEventListener('resize', fit); fit();
   window.addEventListener('hashchange', () => { const n = location.hash.slice(1) + '.dc.html'; if (n !== current && titles[n]) go(n, true); });
-  const start = location.hash ? location.hash.slice(1) + '.dc.html' : 'AppIcon.dc.html';
-  go(titles[start] ? start : 'AppIcon.dc.html', true);
+  const start = location.hash ? location.hash.slice(1) + '.dc.html' : 'Intro.dc.html';
+  go(titles[start] ? start : 'Intro.dc.html', true);
 })();
 </script>
 </body>

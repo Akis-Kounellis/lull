@@ -4,7 +4,8 @@ import json, pathlib
 here = pathlib.Path(__file__).resolve().parent
 canvas = here.parent / 'design' / 'canvas'
 board = json.loads((canvas / 'canvas.json').read_text())
-order = ['AppIcon.dc.html', 'Intro.dc.html'] + [n for n in board['order'] if n not in ('AppIcon.dc.html', 'Intro.dc.html')]
+# The prototype starts at first launch; the app icon board is design reference only.
+order = ['Intro.dc.html'] + [n for n in board['order'] if n not in ('AppIcon.dc.html', 'Intro.dc.html')]
 screens = {n: (canvas / n).read_text() for n in order}
 titles = {n: board['boards'][n]['title'] for n in order}
 safe = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
