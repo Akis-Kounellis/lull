@@ -16,7 +16,7 @@ struct IntroView: View {
                     .accessibilityHidden(true)
                 Text("Lull")
                     .font(.title2.bold())
-                Text("Reads your sleep and vitals from Health. Never sends them anywhere.")
+                Text("Reads your sleep and vitals from Health.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

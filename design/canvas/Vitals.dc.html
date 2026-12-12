@@ -91,11 +91,10 @@ a{color:inherit;text-decoration:none}
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">+0.3 <span style="font-size: 26px; font-weight: 500; color: {{t.fg2c}}">°C</span></p>
 <div style="width: 104px; flex-shrink: 0; display: flex; justify-content: flex-end">
-<svg width="104" height="23" viewBox="0 0 128 28" aria-hidden="true">
-<rect x="0" y="4.4" width="128" height="19.2" rx="6" fill="{{t.track}}"></rect>
-<polyline class="a drawline" points="6,16.4 25.33,14 44.67,11.6 64,18.8 83.33,14 102.67,9.2 122,6.8" fill="none" stroke="{{t.fg2}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray: 140; animation-delay: 0.55s"></polyline>
-<circle class="a pop" cx="122" cy="6.8" r="5" fill="{{t.mark}}" stroke="{{t.bg}}" stroke-width="2" style="transform-box: fill-box; transform-origin: center; animation-delay: 1.5s"></circle>
-</svg>
+<div style="position: relative; width: 104px; height: 10px; border-radius: 5px; background: {{t.track}}">
+<div class="a band" style="position: absolute; top: 0; left: 30%; width: 40%; height: 10px; border-radius: 5px; background: {{t.band}}; animation-delay: 0.24s"></div>
+<div class="a slide" style="position: absolute; top: -4px; left: 59px; width: 18px; height: 18px; box-sizing: border-box; border-radius: 50%; border: 3px solid {{t.cell}}; background: {{t.mark}}; --x: -59px; animation-delay: 0.61s"></div>
+</div>
 </div>
 </div>
 </a>
