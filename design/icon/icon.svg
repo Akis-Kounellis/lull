@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#232A66"/>
+      <stop offset="0.6" stop-color="#11143A"/>
+      <stop offset="1" stop-color="#05061A"/>
+    </radialGradient>
+    <linearGradient id="moon" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#C9CBFF"/>
+      <stop offset="0.55" stop-color="#8C98FF"/>
+      <stop offset="1" stop-color="#5A66F0"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#E6E7FF"/>
+      <stop offset="0.45" stop-color="#A7AAFF"/>
+      <stop offset="1" stop-color="#6D7CFF"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8C98FF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#8C98FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="606" cy="436" r="250" fill="url(#glow)"/>
+  <path d="M417.8 253.7 A300 300 0 1 0 758.5 649.1 A262 262 0 0 1 417.8 253.7 Z" fill="url(#moon)"/>
+  <circle cx="606" cy="436" r="150" fill="url(#orb)"/>
+  <circle cx="606" cy="436" r="196" fill="none" stroke="#A7AAFF" stroke-opacity="0.35" stroke-width="6"/>
+</svg>

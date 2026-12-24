@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sleep stages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.a{animation-duration:8s;animation-iteration-count:1;animation-fill-mode:both;animation-timing-function:linear}
+.amb{animation-iteration-count:infinite;animation-fill-mode:both}
+.still .a,.still .amb{animation:none !important}
+@media (prefers-reduced-motion: reduce){.a,.amb{animation:none !important}}
+.fade{animation-name:fadeUp}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(10px);animation-timing-function:cubic-bezier(.2,.8,.2,1)}10%,86%{opacity:1;transform:none}92%,100%{opacity:1;transform:none}}
+.wipe{animation-name:wipe}
+@keyframes wipe{0%{clip-path:inset(0 100% 0 0);opacity:1;animation-timing-function:cubic-bezier(.45,.05,.35,1)}30%,86%{clip-path:inset(0 0 0 0);opacity:1}92%,100%{clip-path:inset(0 0 0 0);opacity:1}}
+.playhead{animation-name:playhead}
+@keyframes playhead{0%{transform:translateX(0);opacity:0;animation-timing-function:cubic-bezier(.45,.05,.35,1)}2%{opacity:1}30%{transform:translateX(365px);opacity:1}35%,100%{transform:translateX(365px);opacity:0}}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="{{motionClass}}" style="width: 416px; height: 496px; box-sizing: border-box; padding: 10px 24px 0; background: {{t.bg}}; color: {{t.fg}}; font-family: 'SF Compact Text', 'SF Compact', -apple-system, system-ui, Inter, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+<div style="align-self: stretch; display: flex; flex-direction: column; align-items: flex-end; padding-right: 20px; flex-shrink: 0">
+<span aria-hidden="true" style="margin-top: 22px; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums; color: {{t.fg}}">7:12</span>
+<h1 style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; color: {{t.accent}}">Stages</h1>
+</div>
+<div class="scroll" style="flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 16px; margin: 8px -24px 0; padding: 0 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; width: 368px; height: 136px">
+<svg width="368" height="136" viewBox="0 0 368 136" style="position: absolute; inset: 0" aria-hidden="true">
+<rect x="0" y="0" width="368" height="28" rx="6" fill="{{t.faint}}"></rect>
+<rect x="0" y="36" width="368" height="28" rx="6" fill="{{t.faint}}"></rect>
+<rect x="0" y="72" width="368" height="28" rx="6" fill="{{t.faint}}"></rect>
+<rect x="0" y="108" width="368" height="28" rx="6" fill="{{t.faint}}"></rect>
+</svg>
+<svg class="a wipe" width="368" height="136" viewBox="0 0 368 136" style="position: absolute; inset: 0" role="img" aria-label="Sleep stages from 11:18 PM to 6:58 AM: most deep sleep in the first half of the night, longer REM periods toward morning, a few short awakenings">
+<rect x="0" y="0" width="4.8" height="28" rx="2.4" fill="{{t.awake}}"></rect>
+<rect x="123.2" y="0" width="2.4" height="28" rx="1.2" fill="{{t.awake}}"></rect>
+<rect x="191.2" y="0" width="3.2" height="28" rx="1.6" fill="{{t.awake}}"></rect>
+<rect x="302.4" y="0" width="2.4" height="28" rx="1.2" fill="{{t.awake}}"></rect>
+<rect x="361.6" y="0" width="6.4" height="28" rx="3.2" fill="{{t.awake}}"></rect>
+<rect x="51.2" y="36" width="6.4" height="28" rx="3.2" fill="{{t.rem}}"></rect>
+<rect x="112" y="36" width="11.2" height="28" rx="4" fill="{{t.rem}}"></rect>
+<rect x="176.8" y="36" width="14.4" height="28" rx="4" fill="{{t.rem}}"></rect>
+<rect x="248" y="36" width="17.6" height="28" rx="4" fill="{{t.rem}}"></rect>
+<rect x="336.8" y="36" width="24.8" height="28" rx="4" fill="{{t.rem}}"></rect>
+<rect x="4.8" y="72" width="16" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="41.6" y="72" width="9.6" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="57.6" y="72" width="24" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="96" y="72" width="16" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="125.6" y="72" width="24" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="156.8" y="72" width="20" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="194.4" y="72" width="28.8" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="225.6" y="72" width="22.4" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="265.6" y="72" width="36.8" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="304.8" y="72" width="32" height="28" rx="4" fill="{{t.core}}"></rect>
+<rect x="20.8" y="108" width="20.8" height="28" rx="4" fill="{{t.deep}}"></rect>
+<rect x="81.6" y="108" width="14.4" height="28" rx="4" fill="{{t.deep}}"></rect>
+<rect x="149.6" y="108" width="7.2" height="28" rx="3.6" fill="{{t.deep}}"></rect>
+<rect x="223.2" y="108" width="2.4" height="28" rx="1.2" fill="{{t.deep}}"></rect>
+</svg>
+<div class="a playhead" aria-hidden="true" style="position: absolute; left: 0; top: -4px; width: 3px; height: 144px; border-radius: 2px; background: {{t.fg}}; box-shadow: 0 0 10px {{t.headGlow}}"></div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 26px; line-height: 31px; color: {{t.fg2}}; font-variant-numeric: tabular-nums">
+<span>11:18 PM</span>
+<span>6:58 AM</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; column-gap: 56px; row-gap: 12px; margin-top: 4px">
+<div class="a fade" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; animation-delay: 0.5s">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 28px; line-height: 33px; color: {{t.fg2}}"><span style="display: block; width: 12px; height: 12px; border-radius: 3px; background: {{t.awake}}"></span>Awake</div>
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">24m</p>
+</div>
+<div class="a fade" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; animation-delay: 0.65s">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 28px; line-height: 33px; color: {{t.fg2}}"><span style="display: block; width: 12px; height: 12px; border-radius: 3px; background: {{t.rem}}"></span>REM</div>
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">1h 33m</p>
+</div>
+<div class="a fade" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; animation-delay: 0.8s">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 28px; line-height: 33px; color: {{t.fg2}}"><span style="display: block; width: 12px; height: 12px; border-radius: 3px; background: {{t.core}}"></span>Core</div>
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">4h 47m</p>
+</div>
+<div class="a fade" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; animation-delay: 0.95s">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 28px; line-height: 33px; color: {{t.fg2}}"><span style="display: block; width: 12px; height: 12px; border-radius: 3px; background: {{t.deep}}"></span>Deep</div>
+<p style="margin: 0; font-size: 34px; line-height: 39px; font-weight: 600; font-variant-numeric: tabular-nums">56m</p>
+</div>
+</div>
+</div>
+<nav aria-label="Pages" style="position: absolute; right: 0; top: 200px; display: flex; flex-direction: column">
+<a href="Main.dc.html" aria-label="Last night" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Stages.dc.html" aria-label="Sleep stages" aria-current="page" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOn}}"></span></a>
+<a href="Vitals.dc.html" aria-label="Vitals" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Bedtime.dc.html" aria-label="Bedtime" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+<a href="Routine.dc.html" aria-label="Routine" style="display: block; padding: 9px 6px 9px 10px"><span style="display: block; width: 7px; height: 7px; border-radius: 50%; background: {{t.dotOff}}"></span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#6D7CFF","options":["#6D7CFF","#DB34F2","#0091FF","#00D2E0"]},"motion":{"editor":"boolean","default":true},"$preview":{"width":416,"height":496}}'>
+class Component extends DCLogic {
+tok() {
+const dark = (this.props.theme ?? 'Dark') !== 'Light';
+const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
+const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
+const t = dark
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', faint: '#1C1C1E', dotOn: '#FFFFFF', dotOff: '#48484A', headGlow: 'rgba(255,255,255,0.7)', awake: '#FF9230', rem: '#3CD3FE', core: '#0091FF', deep: '#6D7CFF' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', faint: 'rgba(0,0,0,0.05)', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)', headGlow: 'rgba(0,0,0,0.25)', awake: '#C76E00', rem: '#2E9BD6', core: '#2457C5', deep: '#3B2A9E' };
+t.accent = dark ? acc : (ink[acc] || acc);
+return t;
+}
+renderVals() {
+const motion = this.props.motion ?? true;
+return { t: this.tok(), motionClass: motion ? 'play' : 'still' };
+}
+}
+</script>
+</body>
+</html>
