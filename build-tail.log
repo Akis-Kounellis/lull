@@ -1,0 +1,300 @@
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingSession.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/App/DemoLaunch.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftExplicitDependencyGeneratePcm x86_64 /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex/SwiftUI-CMHDLDMWZ8Y7N798DD2CZ3ERS.pcm
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for Lull (in target 'Lull' from project 'Lull')
+
+SwiftDriver\ Compilation\ Requirements Lull normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lull -Onone @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -target arm64-apple-watchos26.0-simulator -g -module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/lull/lull/watchos/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/lull/lull/watchos/build/SDKStatCaches.noindex/watchsimulator26.5-23T570-688ef53f1462e2c8f657fdc38a81448f4ff5b3021fd2b02f145790f94936b2db.sdkstatcache -output-file-map /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-generated-files.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-own-target-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-project-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/include -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-Swift.h -working-directory /Users/runner/work/lull/lull/watchos -experimental-emit-module-separately -disable-cmo
+
+LinkAssetCatalog /Users/runner/work/lull/lull/watchos/Lull/Resources/Assets.xcassets (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-linkAssetCatalog --thinned /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app --plist-output /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Assets.car (in target 'Lull' from project 'Lull')
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.swiftmodule /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftmodule (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftmodule /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.swiftmodule
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.swiftdoc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftdoc (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftdoc /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.swiftdoc
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.abi.json /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.abi.json (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.abi.json /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/arm64-apple-watchos-simulator.abi.json
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/Project/arm64-apple-watchos-simulator.swiftsourceinfo /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftsourceinfo (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftsourceinfo /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/Project/arm64-apple-watchos-simulator.swiftsourceinfo
+
+ProcessInfoPlistFile /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Info.plist /Users/runner/work/lull/lull/watchos/Lull/Resources/Info.plist (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-infoPlistUtility /Users/runner/work/lull/lull/watchos/Lull/Resources/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/PkgInfo -expandbuildsettings -format binary -platform watchsimulator -additionalcontentfile /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/assetcatalog_generated_info.plist -o /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Info.plist
+
+SwiftCompile normal arm64 Compiling\ Shared.swift,\ SleepModels.swift,\ SleepScore.swift,\ StagesView.swift /Users/runner/work/lull/lull/watchos/Lull/Views/Shared.swift /Users/runner/work/lull/lull/watchos/Lull/Model/SleepModels.swift /Users/runner/work/lull/lull/watchos/Lull/Model/SleepScore.swift /Users/runner/work/lull/lull/watchos/Lull/Views/StagesView.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Views/Shared.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Model/SleepModels.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Model/SleepScore.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Views/StagesView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ Lull (in target 'Lull' from project 'Lull')
+
+EmitSwiftModule normal x86_64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 Compiling\ HealthStore.swift,\ IntroView.swift,\ LastNightView.swift,\ LullApp.swift,\ ReminderScheduler.swift /Users/runner/work/lull/lull/watchos/Lull/Health/HealthStore.swift /Users/runner/work/lull/lull/watchos/Lull/Views/IntroView.swift /Users/runner/work/lull/lull/watchos/Lull/Views/LastNightView.swift /Users/runner/work/lull/lull/watchos/Lull/App/LullApp.swift /Users/runner/work/lull/lull/watchos/Lull/Reminders/ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Health/HealthStore.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/IntroView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/LastNightView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/App/LullApp.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Reminders/ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for Lull (in target 'Lull' from project 'Lull')
+
+SwiftDriver\ Compilation\ Requirements Lull normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lull -Onone @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -target x86_64-apple-watchos26.0-simulator -g -module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/lull/lull/watchos/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/lull/lull/watchos/build/SDKStatCaches.noindex/watchsimulator26.5-23T570-688ef53f1462e2c8f657fdc38a81448f4ff5b3021fd2b02f145790f94936b2db.sdkstatcache -output-file-map /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-generated-files.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-own-target-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-project-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/include -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-Swift.h -working-directory /Users/runner/work/lull/lull/watchos -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling RootView.swift, RoutineSettings.swift, RoutineView.swift, SampleData.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal x86_64 Compiling\ RootView.swift,\ RoutineSettings.swift,\ RoutineView.swift,\ SampleData.swift /Users/runner/work/lull/lull/watchos/Lull/App/RootView.swift /Users/runner/work/lull/lull/watchos/Lull/Model/RoutineSettings.swift /Users/runner/work/lull/lull/watchos/Lull/Views/RoutineView.swift /Users/runner/work/lull/lull/watchos/Lull/Health/SampleData.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/App/RootView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Model/RoutineSettings.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/RoutineView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Health/SampleData.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 Compiling\ AppDelegate.swift,\ BedtimeView.swift,\ BreathingSession.swift,\ BreathingView.swift,\ DemoLaunch.swift /Users/runner/work/lull/lull/watchos/Lull/App/AppDelegate.swift /Users/runner/work/lull/lull/watchos/Lull/Views/BedtimeView.swift /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingSession.swift /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingView.swift /Users/runner/work/lull/lull/watchos/Lull/App/DemoLaunch.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/App/AppDelegate.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/BedtimeView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingSession.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Breathing/BreathingView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/App/DemoLaunch.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling Shared.swift, SleepModels.swift, SleepScore.swift, StagesView.swift (in target 'Lull' from project 'Lull')
+
+SwiftMergeGeneratedHeaders /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/Lull-Swift.h /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-Swift.h /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-Swift.h (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-Swift.h -arch x86_64 /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-Swift.h -o /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/Lull-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling AppDelegate.swift, BedtimeView.swift, BreathingSession.swift, BreathingView.swift, DemoLaunch.swift (in target 'Lull' from project 'Lull')
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.swiftmodule /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftmodule (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftmodule /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.swiftmodule
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.swiftdoc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftdoc (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftdoc /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.swiftdoc
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.abi.json /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.abi.json (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.abi.json /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/x86_64-apple-watchos-simulator.abi.json
+
+Copy /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/Project/x86_64-apple-watchos-simulator.swiftsourceinfo /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftsourceinfo (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftsourceinfo /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.swiftmodule/Project/x86_64-apple-watchos-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ Shared.swift,\ SleepModels.swift,\ SleepScore.swift,\ StagesView.swift /Users/runner/work/lull/lull/watchos/Lull/Views/Shared.swift /Users/runner/work/lull/lull/watchos/Lull/Model/SleepModels.swift /Users/runner/work/lull/lull/watchos/Lull/Model/SleepScore.swift /Users/runner/work/lull/lull/watchos/Lull/Views/StagesView.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/Shared.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Model/SleepModels.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Model/SleepScore.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/StagesView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling StartBreathingIntent.swift, VitalDetailView.swift, VitalsView.swift, GeneratedAssetSymbols.swift (in target 'Lull' from project 'Lull')
+
+SwiftCompile normal x86_64 Compiling\ StartBreathingIntent.swift,\ VitalDetailView.swift,\ VitalsView.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/lull/lull/watchos/Lull/Intents/StartBreathingIntent.swift /Users/runner/work/lull/lull/watchos/Lull/Views/VitalDetailView.swift /Users/runner/work/lull/lull/watchos/Lull/Views/VitalsView.swift /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lull' from project 'Lull')
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Intents/StartBreathingIntent.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/VitalDetailView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/Lull/Views/VitalsView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal x86_64 /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 Compiling\ HealthStore.swift,\ IntroView.swift,\ LastNightView.swift,\ LullApp.swift,\ ReminderScheduler.swift /Users/runner/work/lull/lull/watchos/Lull/Health/HealthStore.swift /Users/runner/work/lull/lull/watchos/Lull/Views/IntroView.swift /Users/runner/work/lull/lull/watchos/Lull/Views/LastNightView.swift /Users/runner/work/lull/lull/watchos/Lull/App/LullApp.swift /Users/runner/work/lull/lull/watchos/Lull/Reminders/ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Health/HealthStore.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Views/IntroView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Views/LastNightView.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/App/LullApp.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftCompile normal arm64 /Users/runner/work/lull/lull/watchos/Lull/Reminders/ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    
+
+SwiftDriverJobDiscovery normal x86_64 Compiling Shared.swift, SleepModels.swift, SleepScore.swift, StagesView.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling RootView.swift, RoutineSettings.swift, RoutineView.swift, SampleData.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling AppDelegate.swift, BedtimeView.swift, BreathingSession.swift, BreathingView.swift, DemoLaunch.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling HealthStore.swift, IntroView.swift, LastNightView.swift, LullApp.swift, ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriverJobDiscovery normal x86_64 Compiling StartBreathingIntent.swift, VitalDetailView.swift, VitalsView.swift, GeneratedAssetSymbols.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriver\ Compilation Lull normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lull -Onone @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -target x86_64-apple-watchos26.0-simulator -g -module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/lull/lull/watchos/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/lull/lull/watchos/build/SDKStatCaches.noindex/watchsimulator26.5-23T570-688ef53f1462e2c8f657fdc38a81448f4ff5b3021fd2b02f145790f94936b2db.sdkstatcache -output-file-map /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-generated-files.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-own-target-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-project-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/include -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-Swift.h -working-directory /Users/runner/work/lull/lull/watchos -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull.debug.dylib normal x86_64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-watchos26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -O0 -L/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-watchsimulator -L/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -filelist /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.LinkFileList -install_name @rpath/Lull.debug.dylib -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/watchsimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.swiftmodule @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-x86_64.txt (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    construct-stub-executor-link-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-x86_64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lull' from project 'Lull')
+
+Ld /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull normal x86_64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-watchos26.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -O0 -L/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-DebugDylibPath-normal-x86_64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-DebugDylibInstallName-normal-x86_64.txt -Xlinker -filelist -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-x86_64.txt /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull.debug.dylib -o /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull
+
+SwiftDriverJobDiscovery normal arm64 Compiling HealthStore.swift, IntroView.swift, LastNightView.swift, LullApp.swift, ReminderScheduler.swift (in target 'Lull' from project 'Lull')
+
+SwiftDriver\ Compilation Lull normal arm64 com.apple.xcode.tools.swift.compiler (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name Lull -Onone @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.SwiftFileList -DDEBUG -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -target arm64-apple-watchos26.0-simulator -g -module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/lull/lull/watchos/build/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -c -j5 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/lull/lull/watchos/build/SDKStatCaches.noindex/watchsimulator26.5-23T570-688ef53f1462e2c8f657fdc38a81448f4ff5b3021fd2b02f145790f94936b2db.sdkstatcache -output-file-map /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/lull/lull/watchos/build/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-generated-files.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-own-target-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-all-target-headers.hmap -Xcc -iquote -Xcc /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-project-headers.hmap -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/include -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-Swift.h -working-directory /Users/runner/work/lull/lull/watchos -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull.debug.dylib normal arm64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-watchos26.0-simulator -dynamiclib -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -O0 -L/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-watchsimulator -L/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -filelist /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.LinkFileList -install_name @rpath/Lull.debug.dylib -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/watchsimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.swiftmodule @/Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull-linker-args.resp -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -o /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull.debug.dylib
+
+CreateUniversalBinary /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull.debug.dylib normal arm64\ x86_64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull.debug.dylib /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull.debug.dylib -output /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-arm64.txt (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    construct-stub-executor-link-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull.debug.dylib /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target 'Lull' from project 'Lull')
+
+Ld /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull normal arm64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-watchos26.0-simulator -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk -O0 -L/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -F/Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator -Xlinker -rpath -Xlinker @executable_path -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull-ExecutorLinkFileList-normal-arm64.txt /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull.debug.dylib -o /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull
+
+CreateUniversalBinary /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull normal arm64\ x86_64 (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo -create /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Binary/Lull /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Binary/Lull -output /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull
+
+CopySwiftLibs /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull.debug.dylib --scan-folder /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Frameworks --scan-folder /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/PlugIns --scan-folder /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/SystemExtensions --scan-folder /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Extensions --platform watchsimulator --toolchain /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.HVFlQX/Metal.xctoolchain --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /var/run/com.apple.security.cryptexd/mnt/com.apple.MobileAsset.MetalToolchain-v17.6.109.0.HVFlQX/Metal.xctoolchain --module-name Lull --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/WatchSimulator.platform/Developer/SDKs/WatchSimulator26.5.sdk --xcode-version 17F113 --platform-family watchOS --deployment-target 26.0 --bundle-identifier com.akiskounellis.lull.watchkitapp --output /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app --target-triple arm64-apple-watchos26.0-simulator --target-triple x86_64-apple-watchos26.0-simulator --binary-file /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Lull --dependency-file /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull_dependency_info.dat --dependency-file /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull_dependency_info.dat --stringsdata-file /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --stringsdata-file /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.SwiftFileList --source-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.SwiftFileList --metadata-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Lull.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/arm64/Lull.SwiftConstValuesFileList --swift-const-vals-list /Users/runner/work/lull/lull/watchos/build/Build/Intermediates.noindex/Lull.build/Debug-watchsimulator/Lull.build/Objects-normal/x86_64/Lull.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 14:25:14.514 appintentsmetadataprocessor[2379:11335] Starting appintentsmetadataprocessor export
+2026-12-24 14:25:14.551 appintentsmetadataprocessor[2379:11335] Writing Metadata.appintents
+2026-12-24 14:25:14.552 appintentsmetadataprocessor[2379:11335] Metadata root: /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app/Metadata.appintents
+
+RegisterExecutionPolicyException /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-RegisterExecutionPolicyException /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app
+
+Validate /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    builtin-validationUtility /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app -shallow-bundle -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app (in target 'Lull' from project 'Lull')
+    cd /Users/runner/work/lull/lull/watchos
+    /usr/bin/touch -c /Users/runner/work/lull/lull/watchos/build/Build/Products/Debug-watchsimulator/Lull.app
+
+** BUILD SUCCEEDED **
+
