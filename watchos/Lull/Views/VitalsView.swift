@@ -74,9 +74,15 @@ struct RangeMark: View {
                 let fraction = min(1, max(0, (reading.value - lower) / (span / 0.4)))
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.gray.opacity(0.35))
-                    Capsule().fill(Color.gray.opacity(0.7))
+                    // #8E8E93: 4.3:1 against the card, so the usual range stays visible (WCAG 1.4.11).
+                    Capsule().fill(Color(red: 0.557, green: 0.557, blue: 0.576))
                         .frame(width: geo.size.width * 0.4)
                         .offset(x: geo.size.width * 0.3)
+                    // Dark ring in the card colour keeps the marker readable on the band.
+                    Circle()
+                        .fill(Color(red: 0.173, green: 0.173, blue: 0.18))
+                        .frame(width: 15, height: 15)
+                        .offset(x: geo.size.width * fraction - 7.5)
                     Circle()
                         .fill(reading.status == .typical ? Color.white : Color.accentColor)
                         .frame(width: 9, height: 9)

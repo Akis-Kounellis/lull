@@ -25,7 +25,7 @@ struct RoutineView: View {
             Section {
                 EmptyView()
             } footer: {
-                Label("Sleep Focus is set in Apple's Sleep app.", systemImage: "moon")
+                Label("Sleep Focus is set in Apple’s Sleep app.", systemImage: "moon")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }

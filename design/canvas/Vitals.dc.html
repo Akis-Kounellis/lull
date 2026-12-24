@@ -132,8 +132,8 @@ const dark = (this.props.theme ?? 'Dark') !== 'Light';
 const acc = String(this.props.accent ?? '#6D7CFF').toUpperCase();
 const ink = { '#A99BFF': '#5B4BD6', '#7FB8FF': '#1F6FD1', '#6FE3C1': '#0B7F61', '#FFB86B': '#A85A00' };
 const t = dark
-? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', cell: '#2C2C2E', fg2c: '#AEAEB2', track: '#48484A', band: '#636366', mark: '#FFFFFF', dotOn: '#FFFFFF', dotOff: '#48484A' }
-: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', track: 'rgba(0,0,0,0.08)', band: 'rgba(0,0,0,0.2)', mark: '#0B0B0F', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
+? { bg: '#000000', fg: '#FFFFFF', fg2: '#8E8E93', cell: '#2C2C2E', fg2c: '#AEAEB2', track: '#48484A', band: '#8E8E93', mark: '#FFFFFF', dotOn: '#FFFFFF', dotOff: '#48484A' }
+: { bg: '#F4F4F6', fg: '#0B0B0F', fg2: '#5C5C63', track: 'rgba(0,0,0,0.08)', band: 'rgba(0,0,0,0.45)', mark: '#0B0B0F', dotOn: '#0B0B0F', dotOff: 'rgba(0,0,0,0.25)' };
 t.accent = dark ? acc : (ink[acc] || acc);
 t.accHi = ({'#6D7CFF':'#A7AAFF','#DB34F2':'#EA8DFF','#0091FF':'#5CB8FF','#00D2E0':'#3BDDEC'})[acc] || t.accent;
 t.fg2c = t.fg2c || t.fg2;

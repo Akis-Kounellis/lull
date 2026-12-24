@@ -32,11 +32,9 @@ struct BedtimeView: View {
                 Button {
                     breathing.isPresented = true
                 } label: {
-                    VStack(spacing: 0) {
-                        Text("Guided Breathing").font(.headline)
-                        Text("1 min · before bed").font(.footnote)
-                    }
-                    .frame(maxWidth: .infinity)
+                    Text("Guided Breathing")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.glassProminent)
                 .handGestureShortcut(.primaryAction)
